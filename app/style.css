@@ -1,0 +1,197 @@
+:root {
+  --ink: #14202e;
+  --muted: #5a6b7c;
+  --amber: #f5a623;
+  --amber-dark: #b97a06;
+  --green: #0b6e3f;
+  --green-bg: #e2f4e9;
+  --red: #b42318;
+  --red-bg: #fdecea;
+  --blue-bg: #e8eef7;
+  --blue: #1d4f9c;
+  --line: #dfe6ee;
+  --card: #ffffff;
+  --page: #f4f6f8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, sans-serif;
+}
+
+header {
+  background: #14202e;
+  color: #fff;
+  padding: 14px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: var(--amber);
+  font-size: 22px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 0.2px;
+}
+
+.tag { color: #c4d0dc; font-size: 13px; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 20px 48px;
+}
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+a { color: var(--green); }
+
+h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 4px; }
+h2 { font-size: 20px; margin-top: 28px; }
+.lede { color: var(--muted); max-width: 760px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: end;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 8px;
+}
+
+.filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: normal;
+  padding: 7px 9px;
+  border: 1px solid #b9c4d0;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+  min-width: 150px;
+}
+
+.filters input { min-width: 220px; }
+
+.summary { color: var(--muted); font-size: 14px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.card h3 { margin: 0 0 2px; font-size: 17px; line-height: 1.35; }
+.card h3 a { color: var(--ink); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+
+.meta { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+.price { font-size: 21px; font-weight: 800; }
+.was { color: var(--muted); }
+.pct {
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 5px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.per { font-size: 13px; font-weight: 400; color: var(--muted); }
+.save { margin: 6px 0 2px; font-weight: 600; }
+.checked { color: var(--muted); font-size: 13px; margin: 2px 0 10px; }
+.store-link { font-weight: 700; }
+
+.signal {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 20px;
+  padding: 2px 9px;
+  margin-left: 6px;
+  vertical-align: 1px;
+}
+.signal.new-low { background: var(--green-bg); color: var(--green); }
+.signal.strong { background: var(--blue-bg); color: var(--blue); }
+.signal.routine { background: #eef1f4; color: var(--muted); }
+.signal.subscription { background: #fdf1d7; color: var(--amber-dark); }
+
+.big-price { font-size: 24px; }
+.big-price .price { font-size: 30px; }
+.note {
+  background: #fff8e6;
+  border-left: 4px solid var(--amber);
+  padding: 10px 14px;
+  max-width: 760px;
+}
+.store-link.big { font-size: 18px; }
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 16px;
+  max-width: 760px;
+}
+dt { font-weight: 700; }
+dd { margin: 0; }
+
+.compare {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 760px;
+}
+.compare th, .compare td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+.compare tr.here { background: var(--green-bg); }
+.fine { color: var(--muted); font-size: 13px; }
+.method { margin-top: 24px; }
+.empty { font-size: 18px; padding: 24px 0; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 23px; }
+  main { padding: 14px 14px 36px; }
+  .filters input { min-width: 0; width: 100%; }
+  .filters label { flex: 1 1 45%; }
+  .grid { grid-template-columns: 1fr; }
+  .brand { font-size: 19px; }
+}
